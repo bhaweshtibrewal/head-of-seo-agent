@@ -1,0 +1,27 @@
+{
+  "description": "Head of SEO Agent: AI SEO strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "seo",
+    "seo-strategy",
+    "ai-search",
+    "generative-engine-optimization",
+    "answer-engine-optimization",
+    "llm-seo",
+    "search-console",
+    "robots-txt",
+    "metadata",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

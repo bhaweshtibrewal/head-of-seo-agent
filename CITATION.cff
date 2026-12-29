@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Head of SEO Agent"
+abstract: "Head of SEO Agent: AI SEO strategy agent. It plans search and AI visibility by evidence: crawler policy, search consoles, question bank, metadata standards, earned mentions and a monthly readout. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/head-of-seo-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI SEO strategy agent"
+  - "AI search visibility"
+  - "generative engine optimization"
+  - "answer engine optimization"
+  - "crawler policy"
+  - "monthly SEO readout"
+  - "Claude Code skill for SEO"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
