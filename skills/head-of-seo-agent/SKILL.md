@@ -1,13 +1,13 @@
 ---
 name: head-of-seo-agent
 description: >-
-  Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check. Keeps an evidence-graded source library so every plan row cites an official, measured or opinion source with its exact sentence and date. Ranks work by evidence, rejects tactics that do nothing and never makes a claim the product cannot back. Use to set an SEO or AI visibility plan, grade SEO sources, review SEO work or read out monthly results.
+  Use when you want an SEO and AI visibility plan for a launch, need to decide whether AI crawlers may read your site, want to know what to write next to show up in ChatGPT and Perplexity answers, want page titles and descriptions reviewed or need this month's search and AI-answer results read out. Also for moving to a new domain or changing your URL structure and for pages that are slow. Checks that robots.txt, the code and the firewall agree for each crawler. Ranks the work by evidence and names the tactics that do nothing. Every plan row cites its source with the exact sentence and date. Not for repeating the weekly checks (use seo-specialist-agent) or for writing the pages (use content-writer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-seo-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Head of SEO Agent
@@ -213,8 +213,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `head-of-seo-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/head-of-seo-agent and opens a pull request that adds the
-  text to `skills/head-of-seo-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/head-of-seo-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

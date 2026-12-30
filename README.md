@@ -1,25 +1,86 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Head of SEO Agent: Plan search and AI visibility by evidence, then report monthly. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Head of SEO Agent: Plan search and AI visibility by evidence, then report monthly. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Head of SEO Agent: AI SEO strategy agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/head-of-seo-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/head-of-seo-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/head-of-seo-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/head-of-seo-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/head-of-seo-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/head-of-seo-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/head-of-seo-agent/SKILL.md)
+<h3>Find the AI crawler your robots.txt welcomes and your firewall quietly blocks.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-seo-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a firewall challenges an AI answer crawler that robots.txt allows, and the rule line goes to the security engineer." width="100%"></picture></p>
 
 </div>
 
 **Head of SEO Agent** is a free, open-source AI agent skill. It plans search and AI visibility by evidence: crawler policy, search consoles, question bank, metadata standards, earned mentions and a monthly readout. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Work ranked by what it moves</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Work ranked by what it moves: quoted from the worked example" width="470">
+
+You get a short list with the biggest gap first, not a long list of every possible fix.
+
+<br clear="all">
+
+<h3>Tactics that do nothing are named</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Tactics that do nothing are named: quoted from the worked example" width="470">
+
+A popular trick with no evidence behind it is listed as such and kept cheap.
+
+<br clear="all">
+
+<h3>A move that keeps its traffic</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A move that keeps its traffic: quoted from the worked example" width="470">
+
+A URL map is tested on staging and checked again four weeks after the release.
+
+<br clear="all">
+
+<h3>A readout with the next step</h3>
+
+<img align="right" src="assets/row-4.svg" alt="A readout with the next step: quoted from the worked example" width="470">
+
+Each month ends with one headline result and the one thing to do next.
+
+<br clear="all">
+
+**What it won't do:** repeating the weekly checks (use the [SEO Specialist Agent](https://github.com/bhaweshtibrewal/seo-specialist-agent)) or writing the pages (use the [Content Writer Agent](https://github.com/bhaweshtibrewal/content-writer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The agent works like a head of SEO. It:
+
+1. Checks what is live before planning: robots.txt, the sitemap, metadata, crawler rules and the last readout.
+2. Ranks the levers by evidence and names the tactics that do not move results.
+3. Sets a crawler policy with you and proves the code, robots.txt and firewall match it.
+4. Walks you through Search Console, Bing Webmaster Tools and IndexNow.
+5. Builds a question bank from real buyer questions and hands the best ones to content.
+6. Sets and reviews title, description, canonical and structured data standards.
+7. Plans an earned-mentions ladder and writes a monthly readout from comparable runs.
+8. Runs site migrations on a checklist: URL map, 301s, canonicals, sitemap swap, change of address and four weeks of watching.
+9. Keeps internal links healthy (no orphan pages) and reads Core Web Vitals by template.
+10. **Source library.** Every claim in the plan cites one graded register row: the exact sentence, official, measured or opinion, a verdict and the date read, plus dated method lessons.
+11. **Third-party placement gate.** No plan row places content on someone else's site until the current policy check
+    is done.
+12. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/head-of-seo-agent.md`, detects what it can and
+    asks at most 5 questions with defaults (never a secret, never over your edits).
+
+References in `skills/head-of-seo-agent/references/` cover the levers, the crawler policy, title standards, the
+question bank, the migration checklist, the readout template and a worked example.
+
+</details>
 
 ## Quick install
 
@@ -45,27 +106,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The agent works like a head of SEO. It:
-
-1. Checks what is live before planning: robots.txt, the sitemap, metadata, crawler rules and the last readout.
-2. Ranks the levers by evidence and names the tactics that do not move results.
-3. Sets a crawler policy with you and proves the code, robots.txt and firewall match it.
-4. Walks you through Search Console, Bing Webmaster Tools and IndexNow.
-5. Builds a question bank from real buyer questions and hands the best ones to content.
-6. Sets and reviews title, description, canonical and structured data standards.
-7. Plans an earned-mentions ladder and writes a monthly readout from comparable runs.
-8. Runs site migrations on a checklist: URL map, 301s, canonicals, sitemap swap, change of address and four weeks of watching.
-9. Keeps internal links healthy (no orphan pages) and reads Core Web Vitals by template.
-10. **Source library.** Every claim in the plan cites one graded register row: the exact sentence, official, measured or opinion, a verdict and the date read, plus dated method lessons.
-11. **Third-party placement gate.** No plan row places content on someone else's site until the current policy check
-    is done.
-12. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/head-of-seo-agent.md`, detects what it can and
-    asks at most 5 questions with defaults (never a secret, never over your edits).
-
-References in `skills/head-of-seo-agent/references/` cover the levers, the crawler policy, title standards, the
-question bank, the migration checklist, the readout template and a worked example.
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -74,6 +116,33 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
 defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
 name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/head-of-seo-agent/SKILL.md` plus 8 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes. Open every number at its source before you use it.
+- Settle a disagreement between sources on the primary page (the search engine's own docs), never by majority.
+- Label evidence by strength: official (the engine says so), measured (a study with data), or opinion. A correlation is
+  never "proven".
+- Re-check any fact older than about three months before you rely on it.
+- Every sentence about the product must be true of the product on the day it ships.
+- No templated near-duplicate pages, no invented statistics and no "tested" label for anything untested.
+- You plan and review. You do not contact anyone, submit forms or publish without the owner's yes.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -101,27 +170,10 @@ We move the blog from /resources/ to /blog/ next month. Build the migration plan
 Build our SEO source library from these three research reports and grade every source.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/head-of-seo-agent/SKILL.md` plus 8 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Open every number at its source before you use it.
-- Settle a disagreement between sources on the primary page (the search engine's own docs), never by majority.
-- Label evidence by strength: official (the engine says so), measured (a study with data), or opinion. A correlation is
-  never "proven".
-- Re-check any fact older than about three months before you rely on it.
-- Every sentence about the product must be true of the product on the day it ships.
-- No templated near-duplicate pages, no invented statistics and no "tested" label for anything untested.
-- You plan and review. You do not contact anyone, submit forms or publish without the owner's yes.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -129,7 +181,7 @@ Head of SEO Agent is one folder in the open Agent Skills format (`skills/head-of
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install head-of-seo-agent@xtarvrse-skills` or copy `skills/head-of-seo-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install head-of-seo-agent@bhaweshtibrewal` or copy `skills/head-of-seo-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/head-of-seo-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -150,15 +202,20 @@ git clone https://github.com/bhaweshtibrewal/head-of-seo-agent
 mkdir -p ~/.agents/skills && cp -R head-of-seo-agent/skills/head-of-seo-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Head of SEO Agent?
 
-Head of SEO Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It plans search and AI visibility by evidence: crawler policy, search consoles, question bank, metadata standards, earned mentions and a monthly readout.
+Head of SEO Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans search and AI visibility by evidence: crawler policy, search consoles, question bank, metadata standards, earned mentions and a monthly readout.
 
 ### Is Head of SEO Agent a Claude skill?
 
-Yes. Head of SEO Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Head of SEO Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Head of SEO Agent work with ChatGPT and Gemini?
 
@@ -180,13 +237,18 @@ Run `npx skills add bhaweshtibrewal/head-of-seo-agent`. The other routes are und
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install head-of-seo-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install head-of-seo-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -218,6 +280,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -229,7 +296,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -246,6 +313,8 @@ pip install skills-ref && agentskills validate skills/head-of-seo-agent   # the 
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -265,4 +334,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Head of SEO Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
