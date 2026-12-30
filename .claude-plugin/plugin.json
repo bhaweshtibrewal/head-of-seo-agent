@@ -1,7 +1,7 @@
 {
   "name": "head-of-seo-agent",
   "description": "Use when you want an SEO and AI visibility plan for a launch, need to decide whether AI crawlers may read your site, want to know what to write next to show up in ChatGPT and Perplexity answers, want page titles and descriptions reviewed or need this month's search and AI-answer results read out. Also for moving to a new domain or changing your URL structure and for pages that are slow. Checks that robots.txt, the code and the firewall agree for each crawler. Ranks the work by evidence and names the tactics that do nothing. Every plan row cites its source with the exact sentence and date. Not for repeating the weekly checks (use seo-specialist-agent) or for writing the pages (use content-writer-agent).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
