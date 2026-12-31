@@ -2,6 +2,13 @@
 
 All notable changes to Head of SEO Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Fixes to `ai_doors.py`. The results stay the same.
+
+- Fixed: a robots.txt with a long path and a rule with many stars could keep the check busy for minutes or longer.
+- Fixed: paths and names from robots.txt went to your screen with hidden characters and screen control codes. They are taken out.
+
 ## v0.5.0
 
 - New: `scripts/ai_doors.py` checks ten AI assistants against your robots.txt, page tags, headers and server log. It names the

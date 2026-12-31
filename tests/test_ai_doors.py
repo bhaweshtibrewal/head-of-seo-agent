@@ -118,3 +118,22 @@ def test_robots_fetch_alone_is_not_a_visit():
 
 def test_csv_without_status_stops():
     assert run("--no-robots", "--log", f("path,user agent\n/,OAI-SearchBot\n"))[0] == 2
+
+
+def test_a_rule_with_many_stars_costs_no_extra_time():
+    import time
+    start = time.perf_counter()
+    text = "User-agent: *\nDisallow: /" + "a" * 5000 + "\n\nUser-agent: GPTBot\nDisallow: /" + "*a" * 2000 + "*b\n"
+    code, out = run("--robots", f(text))
+    assert code == 1 and "'gptbot' has its own group" in out and time.perf_counter() - start < 10
+
+
+def test_stars_and_the_end_mark():
+    for rule, path, want in (("/a*b", "/axxb/c", True), ("/a*b$", "/axxb/c", False), ("/a*b$", "/axbxb", True), ("/a$", "/a", True), ("/a$", "/ab", False),
+                             ("*.pdf$", "/x.pdf", True), ("/ab*b$", "/ab", False), ("/*$", "/x", True), ("*", "/", True), ("/a*c*b", "/abc", False)):
+        assert ad.matches(rule, path) == want, (rule, path)
+
+
+def test_robots_txt_cannot_steer_the_screen():
+    code, out = run("--robots", f("User-agent: *\nDisallow: /\x1b[2J\u200b*\nDisallow: *\x1b[1m\nno rule \x1b[3m\nDisallow: x\x1b[4m\n"))
+    assert code == 1 and "line 5" in out and not any(c in out for c in "\x1b\u200b"), repr(out)

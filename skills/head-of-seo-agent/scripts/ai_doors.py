@@ -21,6 +21,7 @@ import io
 import json
 import re
 import sys
+import unicodedata
 from html.parser import HTMLParser
 
 # assistant, the bots whose door must be open, the page words that shut it as well
@@ -60,6 +61,12 @@ def read(path):
     if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
         return raw.decode("utf-16", "replace")
     return raw.decode("utf-8-sig", "replace")
+
+
+def show(text, most=2000):
+    """Text from a file, safe on a screen: one line, no control codes, no hidden characters, not endless."""
+    flat = "".join(c for c in " ".join(str(text).split()) if unicodedata.category(c) not in ("Cc", "Cf"))
+    return flat[:most]
 
 
 def parse_robots(text):
@@ -104,9 +111,21 @@ def rules_for(groups, bot):
 
 
 def matches(pattern, path):
+    """Does the path fit the rule? A * is any text and a $ at the end means that the path stops there. The pieces between
+    the stars are looked for one after the other, so a rule with many stars costs no extra time."""
     end = pattern.endswith("$")
-    body = pattern[:-1] if end else pattern
-    return re.match(".*".join(re.escape(p) for p in body.split("*")) + ("$" if end else ""), path) is not None
+    first, *rest = (pattern[:-1] if end else pattern).split("*")
+    if not path.startswith(first):
+        return False
+    if end and not rest:
+        return path == first
+    last, at = rest.pop() if end else "", len(first)
+    for piece in rest:
+        found = path.find(piece, at)
+        if found < 0:
+            return False
+        at = found + len(piece)
+    return path.endswith(last) and len(path) - len(last) >= at
 
 
 def verdict(groups, bot, path):
@@ -281,7 +300,7 @@ def main(argv=None):
                 codes = ", ".join(f"{c} x{n}" for c, n in sorted(seen[b]["codes"].items()))
                 why.append(f"{b}: the server turned away {seen[b]['refused']} of {seen[b]['ok'] + seen[b]['refused']} requests ({codes})")
         shut += door != "open"
-        print(f"{name:<30}{door:<10}{'; '.join(dict.fromkeys(why))}")
+        print(f"{name:<30}{door:<10}{show('; '.join(dict.fromkeys(why)))}")
 
     trained = [b for b in TRAINING if verdict(groups, b, args.path)[0]]
     print(f"\nTRAINING  allowed: {', '.join(trained) or 'none'} | refused: {', '.join(b for b in TRAINING if b not in trained) or 'none'}")
@@ -297,7 +316,7 @@ def main(argv=None):
             notes.append(f"{bot}: the server turned away {s['refused']} of {s['ok'] + s['refused']} requests")
     if notes:
         print("\nLOOK AT")
-        print("\n".join("  " + n for n in dict.fromkeys(notes)))
+        print("\n".join("  " + show(n) for n in dict.fromkeys(notes)))
     if args.log:
         quiet = [b for _, bots, _ in ASSISTANTS for b in bots if b not in seen and b not in NO_AGENT]
         print(f"\nLOG  {lines} lines, {bad} not readable. Never seen: {', '.join(dict.fromkeys(quiet)) or 'none'}. "
