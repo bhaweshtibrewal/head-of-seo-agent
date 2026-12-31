@@ -19,23 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Head of SEO Agent** is a free, open-source AI agent skill. It plans search and AI visibility by evidence: crawler policy, search consoles, question bank, metadata standards, earned mentions and a monthly readout. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Head of SEO Agent** is a free, open-source AI agent skill. It checks ten AI assistants against your robots.txt, page tags and server log, says what shuts each one out and plans search and AI visibility by evidence with a monthly readout. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**Why does ChatGPT never name your site?** Often a setting shuts it out and nobody told you. Paste your robots.txt, the source of
-your home page and a server log. You get one line for each of ten assistants:
-
-```text
-$ python3 scripts/ai_doors.py --robots robots.txt --page home.html --log access.log
-ASSISTANT                     DOOR      WHY
-ChatGPT search                REFUSED   OAI-SearchBot: the server turned away 5 of 6 requests (403 x5)
-Gemini app                    SHUT      Google-Extended: robots.txt line 5: Disallow: / (group 'google-extended')
-Copilot and Bing              SHUT      noarchive in a meta tag for 'robots'
-```
-
-Shortened, from the invented sample in the repo. What each bot does is quoted from its owner's page, read on 31 December 2026. It
-does not see the switch in Google Search Console, and an open door is not a ranking. Run it inside `skills/head-of-seo-agent/`.
 
 <h3>Work ranked by what it moves</h3>
 
@@ -85,6 +71,11 @@ Each month ends with one headline result and the one thing to do next.
 9. **Self-setup.** It reads `.crew/profile.md` and `.crew/head-of-seo-agent.md` if they exist and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 </details>
+
+## What the script does not do
+
+`ai_doors.py` does not see the switch in Google Search Console, and an open door is not a ranking. What each bot does is quoted from its
+owner's page, read on 31 December 2026.
 
 ## Quick install
 
