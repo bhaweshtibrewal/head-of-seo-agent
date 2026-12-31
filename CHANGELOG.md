@@ -2,6 +2,17 @@
 
 All notable changes to Head of SEO Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/ai_doors.py` checks ten AI assistants against your robots.txt, page tags, headers and server log. It names the
+  line, tag or status that shuts one out, finds bots that robots.txt invites and the server turns away and warns about names
+  no owner publishes. Tests and a sample site included.
+- New: `references/crawler-policy.md` names every bot with its owner's own sentence and link, read on 31 December 2026, with three
+  robots.txt files to paste and the switches no file shows.
+- Fixed: the levers claimed things without a source. They now quote Google or say "rule of thumb". The claims that assistants
+  build on Bing's index and that mentions beat links are out, because no engine's page we read says so.
+- Changed: `SKILL.md` is less than half as long, starts with a result and works for a founder alone.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

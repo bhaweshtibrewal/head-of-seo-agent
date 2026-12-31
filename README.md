@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-seo-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-seo-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,20 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Head of SEO Agent** is a free, open-source AI agent skill. It plans search and AI visibility by evidence: crawler policy, search consoles, question bank, metadata standards, earned mentions and a monthly readout. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Why does ChatGPT never name your site?** Often a setting shuts it out and nobody told you. Paste your robots.txt, the source of
+your home page and a server log. You get one line for each of ten assistants:
+
+```text
+$ python3 scripts/ai_doors.py --robots robots.txt --page home.html --log access.log
+ASSISTANT                     DOOR      WHY
+ChatGPT search                REFUSED   OAI-SearchBot: the server turned away 5 of 6 requests (403 x5)
+Gemini app                    SHUT      Google-Extended: robots.txt line 5: Disallow: / (group 'google-extended')
+Copilot and Bing              SHUT      noarchive in a meta tag for 'robots'
+```
+
+Shortened, from the invented sample in the repo. What each bot does is quoted from its owner's page, read on 31 December 2026. It
+does not see the switch in Google Search Console, and an open door is not a ranking. Run it inside `skills/head-of-seo-agent/`.
 
 <h3>Work ranked by what it moves</h3>
 
@@ -60,25 +74,15 @@ Each month ends with one headline result and the one thing to do next.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The agent works like a head of SEO. It:
-
-1. Checks what is live before planning: robots.txt, the sitemap, metadata, crawler rules and the last readout.
-2. Ranks the levers by evidence and names the tactics that do not move results.
-3. Sets a crawler policy with you and proves the code, robots.txt and firewall match it.
-4. Walks you through Search Console, Bing Webmaster Tools and IndexNow.
-5. Builds a question bank from real buyer questions and hands the best ones to content.
-6. Sets and reviews title, description, canonical and structured data standards.
-7. Plans an earned-mentions ladder and writes a monthly readout from comparable runs.
-8. Runs site migrations on a checklist: URL map, 301s, canonicals, sitemap swap, change of address and four weeks of watching.
-9. Keeps internal links healthy (no orphan pages) and reads Core Web Vitals by template.
-10. **Source library.** Every claim in the plan cites one graded register row: the exact sentence, official, measured or opinion, a verdict and the date read, plus dated method lessons.
-11. **Third-party placement gate.** No plan row places content on someone else's site until the current policy check
-    is done.
-12. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/head-of-seo-agent.md`, detects what it can and
-    asks at most 5 questions with defaults (never a secret, never over your edits).
-
-References in `skills/head-of-seo-agent/references/` cover the levers, the crawler policy, title standards, the
-question bank, the migration checklist, the readout template and a worked example.
+1. Checks ten AI assistants against your robots.txt, page tags, headers and server log.
+2. Gives three robots.txt files to paste and shows where the switches in Search Console and the CDN are.
+3. Ranks at most three moves by evidence and names the tactics that do nothing, with the engine's own words.
+4. Builds a question bank from what buyers type and hands the best ones to the writer.
+5. Reviews titles, descriptions, canonicals, internal links and Core Web Vitals.
+6. Runs a move to a new domain or new URLs on a checklist.
+7. Writes the monthly page from runs that can be compared.
+8. Keeps a register of sources for a plan with many claims.
+9. **Self-setup.** It reads `.crew/profile.md` and `.crew/head-of-seo-agent.md` if they exist and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 </details>
 
@@ -111,33 +115,26 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/head-of-seo-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks
-at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
-defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
-name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every crew
+member) and `.crew/head-of-seo-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. Skip any question, or say "reconfigure" later. No secrets are stored.
 
 ## How it works
 
 1. The skill is one folder: `skills/head-of-seo-agent/SKILL.md` plus 8 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers or quotes. Open every number at its source before you use it.
-- Settle a disagreement between sources on the primary page (the search engine's own docs), never by majority.
-- Label evidence by strength: official (the engine says so), measured (a study with data), or opinion. A correlation is
-  never "proven".
-- Re-check any fact older than about three months before you rely on it.
-- Every sentence about the product must be true of the product on the day it ships.
-- No templated near-duplicate pages, no invented statistics and no "tested" label for anything untested.
-- You plan and review. You do not contact anyone, submit forms or publish without the owner's yes.
+- What an engine does: its own page decides, never a majority of blog posts.
+- An open door is not a ranking. Say so.
+- Never send a crawler's name from your own machine to test. CDNs check the address, so it proves nothing.
+- You plan and review. You contact nobody, submit nothing and publish nothing without the owner's yes.
 
 </details>
 
@@ -149,6 +146,7 @@ From `SKILL.md`, word for word:
 The skill loads when a request looks like one of these:
 
 - "Set up our SEO and AI visibility plan for launch."
+- "Why does ChatGPT never mention our site?"
 - "Should we let AI crawlers read our site?"
 - "What should we write next to show up in ChatGPT and Perplexity answers?"
 - "Review these page titles and descriptions."
@@ -290,6 +288,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/head-of-seo-agent/SKILL.md          the workflow (Agent Skills format)
 skills/head-of-seo-agent/references/   playbooks, templates and checklists the skill loads on demand
+skills/head-of-seo-agent/scripts/          the script that checks the doors, with a sample site
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -308,6 +308,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/head-of-seo-agent   # the skills-ref package installs agentskills
 ```
 

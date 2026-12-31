@@ -1,0 +1,120 @@
+import contextlib
+import importlib.util
+import io
+import json
+import pathlib
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1] / "skills/head-of-seo-agent/scripts"
+spec = importlib.util.spec_from_file_location("ai_doors", ROOT / "ai_doors.py")
+ad = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ad)
+
+
+def f(text, encoding="utf-8"):
+    t = tempfile.NamedTemporaryFile("wb", delete=False)
+    t.write(text.encode(encoding))
+    t.close()
+    return t.name
+
+
+def run(*argv):
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            code = ad.main(list(argv))
+        except SystemExit as exc:
+            code = exc.code
+    return code, out.getvalue() + err.getvalue()
+
+
+def door(out, name):
+    return next(line for line in out.splitlines() if line.startswith(name))[30:40].strip()
+
+
+OPEN = "User-agent: *\nAllow: /\n"
+LINE = '203.0.113.9 - - [30/Dec/2026:08:00:11 +0000] "GET {p} HTTP/1.1" {s} 1,234 "-" "x (compatible; {b}/1.0; +https://example.com)"\n'
+
+
+def test_sample_site():
+    s = ROOT / "sample-site"
+    code, out = run("--robots", str(s / "robots.txt"), "--page", str(s / "home.html"), "--log", str(s / "access.log"))
+    assert code == 1 and door(out, "ChatGPT") == "REFUSED" and door(out, "Gemini") == "SHUT" and door(out, "Copilot") == "SHUT"
+    assert door(out, "Perplexity") == "open" and "3 not open" in out and "anthropic-ai" in out and "203.0" not in out
+
+
+def test_all_open_and_no_robots():
+    assert run("--robots", f(OPEN))[0] == 0
+    assert run("--no-robots")[0] == 0
+    assert run("--robots", f(OPEN, "utf-8-sig"))[0] == 0 and run("--robots", f(OPEN, "utf-16"))[0] == 0
+
+
+def test_block_all_shuts_all():
+    out = run("--robots", f("User-Agent: *\r\nDISALLOW: /\r\n"))[1]
+    assert "10 not open" in out and "allowed: none" in out
+
+
+def test_longest_match_and_allow_wins_a_tie():
+    g, _ = ad.parse_robots("User-agent: *\nDisallow: /shop\nAllow: /shop/open\nDisallow: /*.pdf$\nAllow: /p\nDisallow: /p\n")
+    assert not ad.verdict(g, "Googlebot", "/shop/x")[0] and ad.verdict(g, "Googlebot", "/shop/open/1")[0]
+    assert not ad.verdict(g, "Googlebot", "/a/b.pdf")[0] and ad.verdict(g, "Googlebot", "/a/b.pdf?x")[0]
+    assert ad.verdict(g, "Googlebot", "/p")[0]
+
+
+def test_own_group_replaces_star_and_groups_add_up():
+    g, _ = ad.parse_robots("User-agent: *\nDisallow: /\n\nUser-agent: GPTBot\nUser-agent: Googlebot\nDisallow: /a\n\nUser-agent: googlebot\nDisallow: /b\n")
+    assert ad.verdict(g, "Googlebot", "/")[0] and not ad.verdict(g, "Googlebot", "/a")[0] and not ad.verdict(g, "Googlebot", "/b")[0]
+    assert ad.verdict(g, "Applebot", "/")[0]  # Apple: follows Googlebot's rules when it is not named
+    assert not ad.verdict(g, "PerplexityBot", "/")[0]
+
+
+def test_empty_disallow_opens():
+    g, _ = ad.parse_robots("User-agent: *\nDisallow:\n")
+    assert ad.verdict(g, "Bingbot", "/")[0]
+
+
+def test_one_line_file_is_not_all_good():
+    code, out = run("--robots", f("User-agent: * Disallow: / Sitemap: https://example.com/s.xml"))
+    assert code == 1 and "more than one name" in out
+
+
+def test_bad_inputs_stop():
+    assert run("--robots", "no-such-file")[0] == 2
+    assert run("--robots", f("<!doctype html><html><p>Home</p></html>"))[0] == 2
+    assert run("--robots", f("hello there"))[0] == 2
+    assert run()[0] == 2
+    assert run("--no-robots", "--page", f("just text"))[0] == 2
+    assert run("--no-robots", "--headers", f("nothing here"))[0] == 2
+    assert run("--no-robots", "--log", f(""))[0] == 2
+    assert run("--no-robots", "--log", f("one\ntwo\n"))[0] == 2
+
+
+def test_page_tags_and_headers():
+    page = "<html><head><meta charset=x><title>t</title><META NAME='Robots' CONTENT='NoSnippet, max-image-preview:large'></head><body><p></body></html>"
+    out = run("--no-robots", "--page", f(page))[1]
+    assert door(out, "Google AI") == "SHUT" and door(out, "Siri") == "SHUT" and door(out, "Copilot") == "open"
+    out = run("--no-robots", "--headers", f("HTTP/2 200\nx-robots-tag: bingbot: noarchive\n"))[1]
+    assert door(out, "Copilot") == "SHUT" and door(out, "Google AI") == "open"
+    out = run("--no-robots", "--headers", f("HTTP/2 200\nX-Robots-Tag: noarchive, nocache\n"))[1]
+    assert door(out, "Copilot") == "open"
+    out = run("--no-robots", "--headers", f("HTTP/2 200\nX-Robots-Tag: max-snippet:0\n"))[1]
+    assert door(out, "Google AI") == "SHUT"
+
+
+def test_log_formats_agree():
+    rows = [("/", 403), ("/a", 403), ("/b", 200)]
+    combined = "".join(LINE.format(p=p, s=s, b="PerplexityBot") for p, s in rows)
+    js = "\n".join(json.dumps({"ClientRequestURI": p, "EdgeResponseStatus": s, "OriginResponseStatus": 0, "ClientRequestUserAgent": "x PerplexityBot/1.0"}) for p, s in rows)
+    table = "time,path,status code,user agent\n" + "".join(f'"30 Dec 2026, 08:00",{p},{s},"Mozilla/5.0 (KHTML, like Gecko; PerplexityBot/1.0)"\n' for p, s in rows)
+    for text in (combined, js, table):
+        code, out = run("--no-robots", "--log", f(text))
+        assert door(out, "Perplexity") == "REFUSED" and "2 of 3" in out and code == 1, out
+
+
+def test_robots_fetch_alone_is_not_a_visit():
+    out = run("--no-robots", "--log", f(LINE.format(p="/robots.txt", s=403, b="OAI-SearchBot")))[1]
+    assert door(out, "ChatGPT") == "open"
+
+
+def test_csv_without_status_stops():
+    assert run("--no-robots", "--log", f("path,user agent\n/,OAI-SearchBot\n"))[0] == 2
