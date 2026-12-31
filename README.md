@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Head of SEO Agent: Plan search and AI visibility by evidence, then report monthly. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Head of SEO Agent: See which AI assistants can open your site and what shuts the others out. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Head of SEO Agent: AI SEO strategy agent
 
-<h3>Find the AI crawler your robots.txt welcomes and your firewall quietly blocks.</h3>
+<h3>See which AI assistants can open your site and what shuts the others out.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a firewall challenges an AI answer crawler that robots.txt allows, and the rule line goes to the security engineer." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of ai_doors.py on an invented site: ten assistants are checked, seven can come in and three are shut out, each with the line or status that does it." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Work ranked by what it moves</h3>
+<h3>The one change that opens it</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Work ranked by what it moves: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The one change that opens it: quoted from the worked example" width="470">
 
-You get a short list with the biggest gap first, not a long list of every possible fix.
+Each closed door comes with what to change, and what would change nothing.
 
 <br clear="all">
 
-<h3>Tactics that do nothing are named</h3>
+<h3>Work ranked by what it moves</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Tactics that do nothing are named: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Work ranked by what it moves: quoted from the worked example" width="470">
 
-A popular trick with no evidence behind it is listed as such and kept cheap.
+You get a short list with the biggest gap first, not a long list of every possible fix.
 
 <br clear="all">
 
@@ -72,10 +72,19 @@ Each month ends with one headline result and the one thing to do next.
 
 </details>
 
-## What the script does not do
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
 
-`ai_doors.py` does not see the switch in Google Search Console, and an open door is not a ranking. What each bot does is quoted from its
-owner's page, read on 31 December 2026.
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/head-of-seo-agent
+cd head-of-seo-agent/skills/head-of-seo-agent/scripts/sample-site
+python3 ../ai_doors.py --robots robots.txt --page home.html --log access.log | head -13
+```
+
+</details>
 
 ## Quick install
 
@@ -158,6 +167,16 @@ We move the blog from /resources/ to /blog/ next month. Build the migration plan
 
 Build our SEO source library from these three research reports and grade every source.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`ai_doors.py` does not see the switch in Google Search Console, and an open door is not a ranking. What each bot does is quoted from its
+owner's page, read on 31 December 2026.
 
 </details>
 
