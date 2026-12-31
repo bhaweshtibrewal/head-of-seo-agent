@@ -1,6 +1,6 @@
 # Head of SEO Agent
 
-> Head of SEO Agent: AI SEO strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards. Free under Apache-2.0.
+> Head of SEO Agent: AI SEO strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See which AI assistants can open your site and what shuts the others out. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Free under Apache-2.0.
 
 Head of SEO Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/head-of-seo-agent. Apache-2.0. See NOTICE.
