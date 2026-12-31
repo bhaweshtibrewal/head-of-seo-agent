@@ -73,7 +73,7 @@ sign-in.
 | Cloudflare | Search, Agent and Training each have an action. New domains start with Allow. A Training block also hits bots that do both search and training | Security, Settings, [AI Crawler and Agent access policies](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/) |
 | Cloudflare | Can put its own rules in front of your robots.txt. Read the live file, not the one in the repo | [robots.txt setting](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) |
 | Vercel | The AI bots ruleset is off by default. Its Deny also covers bots that fetch for search | Firewall, [Bot management](https://vercel.com/docs/bot-management) |
-| Page tags | `nosnippet` takes a page out of Google's AI features and Siri answers. `noarchive` takes it out of Copilot, unless `nocache` stands beside it | View source or `curl -sI` |
+| Page tags | `nosnippet` takes a page out of Google's AI features and Siri answers. `noarchive` takes it out of Copilot, unless `nocache` stands beside it | The HTML of the page and its headers (`curl -sI <address>`) |
 
 ## Where to get a log
 

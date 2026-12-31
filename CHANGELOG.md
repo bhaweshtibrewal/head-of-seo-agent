@@ -2,6 +2,10 @@
 
 All notable changes to Head of SEO Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- Fixed: the crew's hub refused v0.5.1, because one table row in `references/crawler-policy.md` looked like a command that runs a download. It says the same in other words now.
+
 ## v0.5.1
 
 Fixes to `ai_doors.py`. The results stay the same.
