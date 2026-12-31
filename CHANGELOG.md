@@ -2,6 +2,12 @@
 
 All notable changes to Head of SEO Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- The page has a new title: "Head of SEO: find out what hides your site from Google and AI". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.2
 
 - Fixed: the crew's hub refused v0.5.1, because one table row in `references/crawler-policy.md` looked like a command that runs a download. It says the same in other words now.
