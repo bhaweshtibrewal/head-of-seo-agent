@@ -1,7 +1,7 @@
 {
   "name": "head-of-seo-agent",
-  "description": "Use when you want an SEO and AI visibility plan for a launch, want to know why ChatGPT, Perplexity, Claude or Google's AI answers never mention your site, need to decide whether AI crawlers may read it, want to know what to write next to show up in ChatGPT and Perplexity answers, want page titles and descriptions reviewed or need this month's search and AI-answer results read out. Also for moving to a new domain or changing your URL structure and for pages that are slow. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Not for repeating the weekly checks (use seo-specialist-agent) or for writing the pages (use content-writer-agent).",
-  "version": "0.5.3",
+  "description": "Use when you want an SEO and AI visibility plan for a launch, want to know why AI assistants and AI search answers never mention your site, need to decide whether AI crawlers may read it, want to know what to write next to show up in AI answers, want page titles and descriptions reviewed or need this month's search and AI-answer results read out. Also for moving to a new domain or changing your URL structure and for pages that are slow. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Not for repeating the weekly checks (use seo-specialist-agent) or for writing the pages (use content-writer-agent).",
+  "version": "0.5.4",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
