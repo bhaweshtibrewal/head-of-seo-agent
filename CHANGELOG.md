@@ -2,6 +2,14 @@
 
 All notable changes to Head of SEO Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+- A header such as `X-Robots-Tag: max-image-preview:large, nosnippet` is read in full. Before, the preview size was taken for a bot's name and the `nosnippet` behind it was missed. `max-snippet: 0` with a space counts too.
+- `--headers` stops when the file holds a redirect or an error answer. Before, the headers of a redirect gave an all clear for the page. With `curl -sIL` the last answer counts.
+- A mistyped rule such as `Disalow: /` is now named with its line. So is a bot's name with a star behind it.
+- Logs: a bot's name inside a page address or a referrer no longer counts as a visit of that bot. Fetches of robots.txt are also known in JSON logs that say `request_uri`, `requestUrl` or `request`, so they no longer hide refused pages. A JSON list is read in full. The answers 402, 444 and 451 count as turned away.
+- `/café` and `/caf%C3%A9` are the same address.
+
 ## v0.5.4
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

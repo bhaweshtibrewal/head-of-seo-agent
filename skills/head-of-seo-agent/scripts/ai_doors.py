@@ -17,11 +17,13 @@ Standard library only, no network. Exit code: 0 every answer door open, 1 someth
 """
 import argparse
 import csv
+import difflib
 import io
 import json
 import re
 import sys
 import unicodedata
+import urllib.parse
 from html.parser import HTMLParser
 
 # assistant, the bots whose door must be open, the page words that shut it as well
@@ -45,7 +47,10 @@ NOT_LISTED = {"anthropic-ai": "Anthropic", "claude-web": "Anthropic", "claude-se
               "gemini": "Google", "google-ai": "Google", "bard": "Google", "mistral": "Mistral", "mistralai": "Mistral"}
 LOG_BOTS = sorted({b for _, bots, _ in ASSISTANTS for b in bots} | set(TRAINING) | set(IGNORE_ROBOTS), key=len, reverse=True)
 NO_AGENT = {"Google-Extended", "Applebot-Extended"}  # names for robots.txt only: they never show in a log
-REFUSED = {401, 403, 405, 406, 418, 429, 503}
+REFUSED = {401, 402, 403, 405, 406, 418, 429, 444, 451, 503}
+WITH_VALUE = {"max-snippet", "max-image-preview", "max-video-preview", "unavailable_after"}  # page words that carry a colon
+
+ROBOTS = re.compile(r"/robots\.txt(?:[?\s]|$)")
 
 
 def die(message):
@@ -86,6 +91,8 @@ def parse_robots(text):
                 agents, rules = [], []
                 groups.append((agents, rules))
             agents.append(value.split("/")[0].strip().lower())
+            if "*" in agents[-1][1:]:
+                odd.append((n, f"'{agents[-1]}': no bot's name holds a *, so the bot may skip this line (RFC 9309, 2.2.1)"))
             if len(value.split()) > 1:
                 odd.append((n, "more than one name on a User-agent line: write one line for each bot"))
         elif key in ("allow", "disallow"):
@@ -97,6 +104,10 @@ def parse_robots(text):
                     odd.append((n, f"the path '{value}' does not start with /"))
             if len(re.findall(r"(?i)\b(?:dis)?allow\s*:", line)) > 1:
                 odd.append((n, "two rules on one line: bots read only the first"))
+        else:
+            meant = difflib.get_close_matches(key, ["user-agent", "disallow", "allow"], 1, 0.75)
+            if meant:
+                odd.append((n, f"'{key}' is not a rule name, so bots may skip this line. Write {meant[0].capitalize()}"))
     return groups, odd
 
 
@@ -108,6 +119,11 @@ def rules_for(groups, bot):
         if found:
             return [r for rules in found for r in rules], name
     return [], None
+
+
+def octets(path):
+    """One spelling for letters outside English: /caf%c3%a9 and /caf\u00e9 are the same address (RFC 9309, 2.2.2)."""
+    return re.sub(r"%[0-9a-fA-F]{2}", lambda m: m.group(0).upper(), re.sub(r"[^\x00-\x7f]+", lambda m: urllib.parse.quote(m.group(0), errors="replace"), path))
 
 
 def matches(pattern, path):
@@ -131,11 +147,11 @@ def matches(pattern, path):
 def verdict(groups, bot, path):
     """(open?, reason). The longest matching path wins, and allow wins a tie."""
     rules, name = rules_for(groups, bot)
-    best = None
+    best, longest, path = None, 0, octets(path)
     for kind, pattern, n in rules:
-        if pattern and matches(pattern, path) and (
-                best is None or len(pattern) > len(best[1]) or (len(pattern) == len(best[1]) and kind == "allow")):
-            best = (kind, pattern, n)
+        rule = octets(pattern)
+        if rule and matches(rule, path) and (best is None or len(rule) > longest or (len(rule) == longest and kind == "allow")):
+            best, longest = (kind, pattern, n), len(rule)
     if best and best[0] == "disallow":
         return False, f"robots.txt line {best[2]}: Disallow: {best[1]} (group '{name}')"
     return True, ""
@@ -154,7 +170,7 @@ class Tags(HTMLParser):
 
 
 def note(found, who, content, where):
-    for word in re.split(r"[,\s]+", content.lower()):
+    for word in re.split(r"[,\s]+", re.sub(r"\s*:\s*", ":", content.lower())):
         if word == "none":
             found.setdefault("noindex", []).append((who, where))
         elif word in ("noindex", "nosnippet", "noarchive", "nocache") or word == "max-snippet:0":
@@ -173,10 +189,18 @@ def page_words(args):
         text = read(args.headers)
         if not re.search(r"(?im)^(HTTP/|[\w-]+:\s)", text):
             die(f"{args.headers} holds no headers. Use the output of curl -sI")
+        answers = list(re.finditer(r"(?im)^HTTP/\S+\s+(\d{3})\b", text))
+        if answers:  # curl -L writes one block for each step: the last one is the page
+            if int(answers[-1].group(1)) >= 300:
+                die(f"{args.headers} holds an answer {answers[-1].group(1)}, not the headers of the page. Use the final address, or curl -sIL")
+            text = text[answers[-1].start():]
         for value in re.findall(r"(?im)^x-robots-tag:\s*(.+)$", text):
-            m = re.match(r"\s*([\w-]+)\s*:\s*(?!0)(.+)", value)
-            who, words = (m.group(1).lower(), m.group(2)) if m and m.group(1).lower() != "max-snippet" else ("robots", value)
-            note(found, who, words, "X-Robots-Tag header")
+            who = "robots"
+            for part in value.split(","):  # googlebot: nosnippet names a bot, max-snippet: 0 does not
+                m = re.match(r"\s*([A-Za-z][\w-]*)\s*:\s*(.*)", part)
+                if m and m.group(1).lower() not in WITH_VALUE:
+                    who, part = m.group(1).lower(), m.group(2)
+                note(found, who, part, "X-Robots-Tag header")
     return found
 
 
@@ -184,19 +208,33 @@ def log_rows(text):
     """Yield (agent, status, path) for each readable line and None for each other line."""
     lines = [line for line in text.splitlines() if line.strip()]
     head = lines[0].lower() if lines else ""
-    if not head.startswith("{") and "status" in head and "agent" in head.replace("_", "").replace("-", ""):
+    if not head.lstrip().startswith(("{", "[")) and "status" in head and "agent" in head.replace("_", "").replace("-", ""):
         for row in csv.DictReader(io.StringIO(text), delimiter=";" if head.count(";") > head.count(",") else ","):
             yield pick(row)
         return
+    if head.lstrip().startswith("["):  # one JSON list with all the rows
+        try:
+            rows = json.loads(text)
+        except (ValueError, RecursionError):
+            rows = []
+        if rows:
+            yield from (pick(row) if isinstance(row, dict) else None for row in rows)
+            return
     for line in lines:
         if line.lstrip().startswith("{"):
             try:
                 yield pick(json.loads(line))
-            except ValueError:
+            except (ValueError, RecursionError):
                 yield None
             continue
         m = re.search(r'"(?:[A-Z]+) (\S+)[^"]*" (\d{3}) ', line)
-        yield (line, int(m.group(2)), m.group(1)) if m else None
+        yield (agent_part(line, m), int(m.group(2)), m.group(1)) if m else None
+
+
+def agent_part(line, request):
+    """The line without its addresses: a page or a referrer with the name of a bot in it is not a visit of that bot."""
+    rest = line[:request.start()] + " " + line[request.end():]
+    return re.sub(r'"(?:https?://|/)[^"]*"', " ", rest)
 
 
 def pick(row):
@@ -211,7 +249,8 @@ def pick(row):
     agent = next((v for k, v in flat.items() if "useragent" in k or k == "agent"), None)
     codes = [v for k, v in flat.items() if "status" in k and re.fullmatch(r"\s*[1-5]\d\d\s*", str(v))]
     edge = [v for k, v in flat.items() if k.startswith(("edge", "proxy")) and v in codes]
-    path = next((v for k, v in flat.items() if k in ("path", "uri", "url", "requestpath", "clientrequesturi", "clientrequestpath")), "")
+    asked = [str(v) for k, v in flat.items() if "refer" not in k and (k.endswith(("path", "uri", "url")) or k == "request")]
+    path = next((v for v in asked if ROBOTS.search(v)), asked[0] if asked else "")
     return (str(agent), int((edge or codes)[0]), str(path or "")) if agent and codes else None
 
 
@@ -227,7 +266,7 @@ def read_log(path):
         bot = next((b for b in LOG_BOTS if b not in NO_AGENT and b.lower() in low), None)
         if bot:
             s = seen.setdefault(bot, {"ok": 0, "refused": 0, "other": 0, "robots": 0, "codes": {}})
-            if re.search(r"/robots\.txt(\?|$)", url):
+            if ROBOTS.search(url):
                 s["robots"] += 1
                 continue
             kind = "ok" if status < 400 else "refused" if status in REFUSED else "other"

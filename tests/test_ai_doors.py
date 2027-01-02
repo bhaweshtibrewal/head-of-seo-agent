@@ -137,3 +137,80 @@ def test_stars_and_the_end_mark():
 def test_robots_txt_cannot_steer_the_screen():
     code, out = run("--robots", f("User-agent: *\nDisallow: /\x1b[2J\u200b*\nDisallow: *\x1b[1m\nno rule \x1b[3m\nDisallow: x\x1b[4m\n"))
     assert code == 1 and "line 5" in out and not any(c in out for c in "\x1b\u200b"), repr(out)
+
+
+# Found by running the script on ordinary files on 2 January 2027.
+H = "HTTP/2 200\n"
+
+
+def test_a_header_with_a_preview_size_or_a_date_first():
+    for value in ("max-image-preview:large, nosnippet", "max-video-preview: 5, nosnippet", "max-snippet: 0", "max-snippet:0", "max-snippet: 0, max-image-preview: none",
+                  "unavailable_after: 25 Jun 2030 15:00:00 PST, nosnippet", "otherbot: noindex, googlebot: nosnippet", "googlebot: max-snippet: 0"):
+        out = run("--no-robots", "--headers", f(H + f"X-Robots-Tag: {value}\n"))[1]
+        assert door(out, "Google AI") == "SHUT" and door(out, "Copilot") == "open", (value, out)
+    for value in ("max-snippet: 50, max-image-preview:large", "max-image-preview: none", "max-snippet:0.5", "otherbot: nosnippet, noindex", "max-snippet: -1", "max-snippet: 05"):
+        assert run("--no-robots", "--headers", f(H + f"X-Robots-Tag: {value}\n"))[0] == 0, value
+    page = '<html><head><title>x</title><meta name="robots" content="index, max-snippet: 0"></head><body><p>x</p></body></html>'
+    assert door(run("--no-robots", "--page", f(page))[1], "Google AI") == "SHUT"
+
+
+def test_the_headers_of_a_redirect_are_not_the_page():
+    for text in ("HTTP/2 301\nlocation: https://www.example.com/\n", "HTTP/1.1 403 Forbidden\nserver: x\n"):
+        code, out = run("--no-robots", "--headers", f(text))
+        assert code == 2 and "not the headers of the page" in out, out
+    chain = "HTTP/2 301\r\nx-robots-tag: noindex\r\n\r\nHTTP/2 200\r\nserver: x\r\n"
+    assert run("--no-robots", "--headers", f(chain))[0] == 0
+    assert run("--no-robots", "--headers", f("X-Robots-Tag: noindex\n"))[0] == 1
+
+
+def test_a_bot_name_in_an_address_is_not_a_visit_of_that_bot():
+    human = '1.1.1.1 - - [x] "GET /blog/gptbot HTTP/1.1" 403 12 "https://example.com/?q=PerplexityBot" "Mozilla/5.0 Safari/605.1"\n'
+    code, out = run("--no-robots", "--log", f(human * 3))
+    assert code == 0 and door(out, "Perplexity") == "open" and "GPTBot:" not in out, out
+    extra = '1.1.1.1 - - [x] "GET / HTTP/1.1" 403 12 "-" "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" "203.0.113.1" 0.01\n'
+    host = '1.1.1.1 - - [x] "GET / HTTP/1.1" 403 12 "example.com" "https://a.example/" "PerplexityBot/1.0"\n'
+    bare = '1.1.1.1 "PerplexityBot/1.0" "GET / HTTP/1.1" 403 12\n'
+    for text in (extra, host, bare):
+        assert door(run("--no-robots", "--log", f(text))[1], "Perplexity") == "REFUSED", text
+
+
+def test_robots_fetches_are_known_in_every_log_format():
+    for make in (lambda p, s: {"request_uri": p, "status": s, "http_user_agent": "PerplexityBot/1.0"},
+                 lambda p, s: {"request": f"GET {p} HTTP/1.1", "status": s, "http_user_agent": "PerplexityBot/1.0"},
+                 lambda p, s: {"httpRequest": {"requestUrl": "https://example.com" + p, "status": s, "userAgent": "PerplexityBot/1.0", "referer": "https://example.com/robots.txt"}}):
+        rows = [make("/robots.txt", 200)] * 5 + [make("/", 403)] * 2
+        out = run("--no-robots", "--log", f("\n".join(map(json.dumps, rows))))[1]
+        assert door(out, "Perplexity") == "REFUSED" and "2 of 2" in out, out
+
+
+def test_a_json_list_is_read_in_full():
+    rows = [{"status": s, "userAgent": "PerplexityBot/1.0", "path": "/"} for s in (403, 403, 200)]
+    for text in (json.dumps(rows), json.dumps(rows, indent=1), "[\n" + ",\n".join(map(json.dumps, rows)) + "\n]"):
+        out = run("--no-robots", "--log", f(text))[1]
+        assert "2 of 3" in out and "3 lines, 0 not readable" in out, out
+    out = run("--no-robots", "--log", f(json.dumps(rows + ["x", 7, None])))[1]
+    assert "6 lines, 3 not readable" in out, out
+
+
+def test_a_bot_asked_to_pay_is_turned_away():
+    for status in (402, 444, 451):
+        out = run("--no-robots", "--log", f(LINE.format(p="/", s=status, b="PerplexityBot")))[1]
+        assert door(out, "Perplexity") == "REFUSED", status
+
+
+def test_a_mistyped_rule_name_is_named():
+    for line in ("Disalow: /", "Dissallow: /", "Useragent: GPTBot", "Alow: /"):
+        code, out = run("--robots", f("User-agent: *\nDisallow: /x\n" + line + "\n"))
+        assert code == 1 and "line 3" in out and "is not a rule name" in out, (line, out)
+    code, out = run("--robots", f("User-agent: PerplexityBot*\nDisallow: /\n"))
+    assert code == 1 and "line 1" in out and "holds a *" in out, out
+    for line in ("Crawl-delay: 5", "Host: example.com", "Content-Signal: search=yes", "Sitemap: https://example.com/s.xml", "Noindex: /a", "Clean-param: a /b"):
+        assert run("--robots", f("User-agent: *\nDisallow: /x\n" + line + "\n"))[0] == 0, line
+
+
+def test_letters_outside_english_match_in_both_spellings():
+    for rule, path in (("/café", "/caf%C3%A9"), ("/caf%c3%a9", "/café/menu"), ("/caf%C3%A9$", "/café")):
+        g, _ = ad.parse_robots(f"User-agent: *\nDisallow: {rule}\n")
+        assert not ad.verdict(g, "Googlebot", path)[0], (rule, path)
+    g, _ = ad.parse_robots("User-agent: *\nDisallow: /a%2Fb\n")
+    assert ad.verdict(g, "Googlebot", "/a/b")[0]  # an encoded slash is another address
